@@ -17,11 +17,12 @@ html[data-theme="light"] {
   --card: #FAF6EE;
   --ink: #1B1410;
   --ink-2: #4C3F36;
-  --ink-3: #726256;
+  --ink-3: #6E5E52;
   --rule: #D4C8B8;
   --rule-strong: #B0A08D;
-  --accent: #8F5720;
-  --accent-soft: rgba(143, 87, 32, 0.10);
+  --ui-border: #948472;
+  --accent: #8C541E;
+  --accent-soft: rgba(140, 84, 30, 0.10);
   --ok: #3F6A45;
   --ok-ring: rgba(63, 106, 69, 0.2);
   color-scheme: light;
@@ -36,6 +37,7 @@ html[data-theme="dark"] {
   --ink-3: #9A8D7D;
   --rule: #302822;
   --rule-strong: #4A3E35;
+  --ui-border: #706256;
   --accent: #D98A4E;
   --accent-soft: rgba(217, 138, 78, 0.13);
   --ok: #9BB892;
@@ -92,10 +94,20 @@ section.rule {
   color: var(--ink-3);
 }
 
-.focus:focus-visible {
+.focus:focus-visible,
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:not(main):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+.hit-24 {
+  display: inline-block;
+  padding-block: 4px;
+  margin-block: -4px;
 }
 
 .toc a {
@@ -107,9 +119,11 @@ section.rule {
   transition: color 0.15s;
 }
 .toc a:hover,
+.toc a[aria-current="location"],
 .toc a[aria-current="true"] {
   color: var(--ink);
 }
+.toc a[aria-current="location"] .toc-n,
 .toc a[aria-current="true"] .toc-n {
   color: var(--accent);
 }
@@ -131,6 +145,7 @@ section.rule {
   transition: color 0.15s, border-color 0.15s;
 }
 .mtoc a:hover,
+.mtoc a[aria-current="location"],
 .mtoc a[aria-current="true"] {
   color: var(--ink);
   border-bottom-color: var(--accent);
@@ -169,7 +184,7 @@ section.rule {
   background: var(--accent);
 }
 .btn-line {
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--ui-border);
 }
 .btn-line:hover {
   border-color: var(--accent);
@@ -182,7 +197,7 @@ section.rule {
   align-items: center;
   gap: 0.25rem;
   padding: 0.2rem;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--ui-border);
   border-radius: 999px;
   background: var(--card);
   box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.18);
@@ -329,5 +344,29 @@ section[id] { scroll-margin-top: 7rem; }
   *, *::before, *::after {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .marker {
+    background: Highlight;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .btn-ink,
+  .toggle[aria-current="page"],
+  .toggle[aria-pressed="true"] {
+    border: 1px solid ButtonText;
+  }
+  .btn-line,
+  .ctrl-group,
+  .feature {
+    border-color: CanvasText;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  .focus:focus-visible {
+    outline: 2px solid Highlight;
   }
 }

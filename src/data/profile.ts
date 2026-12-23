@@ -26,11 +26,19 @@ export interface Copy {
   ogLocale: string;
   pageTitle: string;
   pageDesc: string;
+  sidebarLabel: string;
   tocLabel: string;
+  mtocLabel: string;
+  controlsLabel: string;
+  opensNewTab: string;
+  starsLabel: string;
+  verificationCol: string;
   toDark: string;
   toLight: string;
   darkLabel: string;
   lightLabel: string;
+  themeChangedDark: string;
+  themeChangedLight: string;
   copyAria: string;
   copyFallback: string;
   backTop: string;
@@ -49,6 +57,7 @@ export interface Copy {
   evidence: string;
   open: string;
   diagramLabel: string;
+  diagramDesc: string;
   diagramCaption: string;
   approachTitle: string;
   about1: string;
@@ -83,14 +92,22 @@ export const COPY: Record<Locale, Copy> = {
     pageTitle: "Raphael Borges — DevOps, Observability & Cloud Infrastructure Engineer",
     pageDesc:
       "Raphael Borges — DevOps, Observability & Cloud Infrastructure Engineer in Porto Alegre, Brazil. Observability with Datadog, multi-cloud (AWS, Azure, GCP, OCI), Kubernetes, GitOps, and IaC.",
+    sidebarLabel: "Profile summary",
     tocLabel: "Table of contents",
+    mtocLabel: "Section navigation",
+    controlsLabel: "Language and theme controls",
+    opensNewTab: "opens in a new tab",
+    starsLabel: "stars",
+    verificationCol: "Verification",
     toDark: "Switch to dark theme",
     toLight: "Switch to light theme",
     darkLabel: "dark",
     lightLabel: "light",
+    themeChangedDark: "Dark theme enabled",
+    themeChangedLight: "Light theme enabled",
     copyAria: "Copy email address raphael@r11s.com.br",
     copyFallback: "Copy email: raphael@r11s.com.br",
-    backTop: "↑ Top",
+    backTop: "Top",
     skip: "Skip to content",
     sideRole: "DevOps, Observability & Cloud Infrastructure Engineer",
     location: "Porto Alegre, RS · Brazil",
@@ -104,9 +121,11 @@ export const COPY: Record<Locale, Copy> = {
     problem: "The problem",
     decisions: "What I built",
     evidence: "Outcome",
-    open: "Repository ↗",
+    open: "Repository",
     diagramLabel:
       "oke-free architecture: OpenTofu and oke-action provisioning a VCN, managed OKE control plane, and ARM64 nodes within OCI Always Free.",
+    diagramDesc:
+      "Flow diagram showing OpenTofu HCL and oke-action provisioning an Oracle Cloud Always Free VCN with subnets and route tables, connecting a managed OKE Kubernetes control plane to ARM64 Ampere A1 worker nodes with container-oke-free.",
     diagramCaption: "Fig. 01 — Declarative topology of oke-free inside Oracle Cloud Always Free.",
     approachTitle: "How I work",
     about1:
@@ -121,7 +140,7 @@ export const COPY: Record<Locale, Copy> = {
     cert: "Certification",
     issuer: "Issuer",
     date: "Issued / valid until",
-    verify: "Verify ↗",
+    verify: "Verify",
     programsTitle: "Additional technical training",
     writingTitle: "Writing, books & community",
     writingIntro: "Documenting what I learn is part of the job, not an extra.",
@@ -163,14 +182,22 @@ export const COPY: Record<Locale, Copy> = {
     pageTitle: "Raphael Borges — DevOps, Observability & Cloud Infrastructure Engineer",
     pageDesc:
       "Raphael Borges: DevOps, Observability & Cloud Infrastructure Engineer em Porto Alegre. Observabilidade com Datadog, multi-cloud (AWS, Azure, GCP, OCI), Kubernetes, GitOps e IaC.",
+    sidebarLabel: "Resumo do perfil",
     tocLabel: "Índice",
+    mtocLabel: "Navegação por seções",
+    controlsLabel: "Controles de idioma e tema",
+    opensNewTab: "abre em nova aba",
+    starsLabel: "estrelas",
+    verificationCol: "Verificação",
     toDark: "Alternar para tema escuro",
     toLight: "Alternar para tema claro",
     darkLabel: "escuro",
     lightLabel: "claro",
+    themeChangedDark: "Tema escuro ativado",
+    themeChangedLight: "Tema claro ativado",
     copyAria: "Copiar endereço de e-mail raphael@r11s.com.br",
     copyFallback: "Copie o e-mail: raphael@r11s.com.br",
-    backTop: "↑ Topo",
+    backTop: "Topo",
     skip: "Pular para o conteúdo",
     sideRole: "DevOps, Observability & Cloud Infrastructure Engineer",
     location: "Porto Alegre, RS · Brasil",
@@ -184,9 +211,11 @@ export const COPY: Record<Locale, Copy> = {
     problem: "O problema",
     decisions: "O que foi feito",
     evidence: "Resultado",
-    open: "Repositório ↗",
+    open: "Repositório",
     diagramLabel:
       "Arquitetura do oke-free: OpenTofu e oke-action provisionando VCN, control plane gerenciado OKE e nós ARM64 na cota Always Free da OCI.",
+    diagramDesc:
+      "Diagrama de fluxo mostrando OpenTofu HCL e oke-action provisionando uma VCN Always Free na Oracle Cloud com sub-redes e tabelas de rotas, conectando o control plane gerenciado OKE aos nós worker ARM64 Ampere A1 com container-oke-free.",
     diagramCaption: "Fig. 01: Topologia declarativa do oke-free na cota Always Free da Oracle Cloud.",
     approachTitle: "Como eu trabalho",
     about1:
@@ -201,7 +230,7 @@ export const COPY: Record<Locale, Copy> = {
     cert: "Certificação",
     issuer: "Emissor",
     date: "Emissão / validade",
-    verify: "Verificar ↗",
+    verify: "Verificar",
     programsTitle: "Formação técnica complementar",
     writingTitle: "Escrita, livros e comunidade",
     writingIntro: "Documentar o que aprendi é parte do trabalho, não um extra.",
@@ -242,7 +271,7 @@ export const COPY: Record<Locale, Copy> = {
 export const FEATURE = {
   name: "oke-free",
   url: "https://github.com/Rapha-Borges/oke-free",
-  side: { label: "oke-action ↗", url: "https://github.com/Rapha-Borges/oke-action" },
+  side: { label: "oke-action", url: "https://github.com/Rapha-Borges/oke-action" },
   stats: ["901★", "357 forks", "GPL-3.0", "OpenTofu · OCI · OKE"],
   content: {
     en: {
@@ -257,7 +286,7 @@ export const FEATURE = {
       evidence: [
         "901 stars and 357 forks, actively maintained into 2026.",
         "Launch live stream and API Key authentication guide on YouTube.",
-        'Presented live during <a class="link focus" href="https://www.youtube.com/watch?v=i8C-k7D07K4" target="_blank" rel="noopener noreferrer">LINUXtips’ Mês do Kubernetes stream ↗</a> (9.4k+ views and 1.4k likes on YouTube).',
+        'Presented live during <a class="link focus" href="https://www.youtube.com/watch?v=i8C-k7D07K4" target="_blank" rel="noopener noreferrer">LINUXtips’ Mês do Kubernetes stream <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> (9.4k+ views and 1.4k likes on YouTube).',
       ],
     },
     "pt-BR": {
@@ -272,7 +301,7 @@ export const FEATURE = {
       evidence: [
         "901 estrelas e 357 forks, com manutenção ativa até 2026.",
         "Live de lançamento e guia de autenticação por API Key no YouTube.",
-        'Apresentado ao vivo na <a class="link focus" href="https://www.youtube.com/watch?v=i8C-k7D07K4" target="_blank" rel="noopener noreferrer">live do Mês do Kubernetes da LINUXtips ↗</a> (9,4 mil+ visualizações e 1,4 mil likes no YouTube).',
+        'Apresentado ao vivo na <a class="link focus" href="https://www.youtube.com/watch?v=i8C-k7D07K4" target="_blank" rel="noopener noreferrer">live do Mês do Kubernetes da LINUXtips <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a> (9,4 mil+ visualizações e 1,4 mil likes no YouTube).',
       ],
     },
   },
@@ -292,7 +321,7 @@ export const PROJECTS: ProjectItem[] = [
     meta: "LINUXtips · open books",
     url: "https://github.com/Rapha-Borges/DescomplicandoKubernetes",
     side: {
-      label: "giropops-senhas (52★) ↗",
+      label: "giropops-senhas (52★)",
       url: "https://github.com/Rapha-Borges/LINUXtips-giropops-senhas",
     },
     content: {
@@ -319,7 +348,7 @@ export const PROJECTS: ProjectItem[] = [
     meta: "CI/CD · GitHub Actions",
     url: "https://github.com/Rapha-Borges/mdBook-action",
     side: {
-      label: "mdBookCLI (6★) ↗",
+      label: "mdBookCLI (6★)",
       url: "https://github.com/Rapha-Borges/mdbookcli",
     },
     content: {
@@ -346,7 +375,7 @@ export const PROJECTS: ProjectItem[] = [
     meta: "Supply chain · self-hosting",
     url: "https://github.com/Rapha-Borges/deploy-vaultwarden",
     side: {
-      label: "digestabot ↗",
+      label: "digestabot",
       url: "https://github.com/Rapha-Borges/digestabot",
     },
     content: {
