@@ -15,7 +15,7 @@
     "@fontsource/jetbrains-mono": "^5.2.5",
     "@fontsource/newsreader": "^5.2.5",
     "@tailwindcss/vite": "^4.1.0",
-    "astro": "^5.7.0",
+    "astro": "^7.4.7",
     "tailwindcss": "^4.1.0"
   },
   "devDependencies": {
