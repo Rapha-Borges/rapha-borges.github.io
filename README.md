@@ -24,7 +24,7 @@ npm run preview   # previews dist/ locally
 
 ```text
 .
-├── .github/workflows/deploy.yml  # Typecheck, build & deploy via actions/deploy-pages@v4
+├── .github/workflows/deploy.yml  # Typecheck, build & deploy via actions/deploy-pages@v5
 ├── docs/visual-identity.md       # Approved Blend design system & tokens
 ├── public/                       # CNAME, .nojekyll, robots.txt, favicon.svg
 └── src/
