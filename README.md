@@ -14,7 +14,7 @@ flowchart LR
     Assets["public/ (CNAME, robots, favicon)"]
   end
 
-  subgraph Build["Astro 5 Static Build"]
+  subgraph Build["Astro 7 Static Build"]
     Astro["Astro + Vite + Tailwind v4"]
     Fonts["@fontsource (Inter, Mono, Newsreader)"]
     Sitemap["@astrojs/sitemap (i18n)"]
@@ -39,7 +39,7 @@ flowchart LR
 
 | Layer | Choice | Why |
 | :--- | :--- | :--- |
-| **Framework** | Astro 5 (`output: "static"`) | Pre-renders all routes to static HTML with zero UI framework runtime shipped to the browser. |
+| **Framework** | Astro 7 (`output: "static"`) | Pre-renders all routes to static HTML with zero UI framework runtime shipped to the browser. |
 | **Styling** | Tailwind CSS v4 (`@tailwindcss/vite`) + CSS custom properties | Compiles utility classes at build time alongside semantic design tokens for instant Light/Dark theming. |
 | **Type Safety** | TypeScript (`astro/tsconfigs/strict`) | Typed bilingual data model (`Locale`, `Copy`, `ProjectItem`, `JobItem`, `CertItem`, `ProgramItem`) verified by `astro check`. |
 | **Typography** | `@fontsource/inter`, `@fontsource/jetbrains-mono`, `@fontsource/newsreader` | Self-hosted fonts bundled into the build: zero external CDN requests and consistent rendering across macOS, Linux, and Windows. |
