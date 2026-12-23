@@ -1,0 +1,105 @@
+---
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/newsreader/400.css";
+import "../styles/tokens.css";
+import { SITE, type Locale } from "../data/profile";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  ogLocale: string;
+}
+
+const { locale, title, description, ogLocale } = Astro.props;
+const canonicalPath = locale === "en" ? "/" : "/pt-br/";
+const canonicalUrl = `${SITE.url}${canonicalPath}`;
+const enUrl = `${SITE.url}/`;
+const ptUrl = `${SITE.url}/pt-br/`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      inLanguage: ["en", "pt-BR"],
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE.url}/#person`,
+      name: SITE.fullName,
+      alternateName: SITE.name,
+      url: SITE.url,
+      jobTitle: "DevOps, Observability & Cloud Infrastructure Engineer",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Porto Alegre",
+        addressRegion: "RS",
+        addressCountry: "BR",
+      },
+      email: `mailto:${SITE.email}`,
+      sameAs: [SITE.github, SITE.linkedin, SITE.devto],
+      knowsAbout: [
+        "Observability",
+        "Datadog",
+        "Dynatrace",
+        "Kubernetes",
+        "Multi-cloud",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Oracle Cloud Infrastructure",
+        "GitOps",
+        "OpenTofu",
+        "Terraform",
+        "Linux",
+      ],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={locale} data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="pt-BR" href={ptUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("r11s_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

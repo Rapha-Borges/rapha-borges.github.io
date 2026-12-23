@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="r11s">
+  <style>
+    rect { fill: #F2ECE2; stroke: #D4C8B8; }
+    text { fill: #1B1410; }
+    .dot { fill: #8F5720; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #16120F; stroke: #4A3E35; }
+      text { fill: #EFE7DA; }
+      .dot { fill: #D98A4E; }
+    }
+  </style>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke-width="2" />
+  <text x="29" y="42" text-anchor="middle" font-family="Iowan Old Style, Charter, Georgia, serif" font-size="34" font-weight="400">r</text>
+  <circle class="dot" cx="43" cy="39" r="3.5" />
+</svg>

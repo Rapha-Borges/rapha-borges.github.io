@@ -1,0 +1,42 @@
+---
+interface Props {
+  label: string;
+  caption: string;
+}
+const { label, caption } = Astro.props;
+---
+
+<figure class="mt-8 pt-6 rule">
+  <svg
+    viewBox="0 0 760 154"
+    class="w-full h-auto"
+    role="img"
+    aria-label={label}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <rect x="4" y="22" width="156" height="104" rx="8" fill="var(--paper)" stroke="var(--rule-strong)" stroke-width="1.25" />
+    <text x="82" y="49" text-anchor="middle" style="font-family: var(--mono);" font-size="10" letter-spacing="1.2" fill="var(--accent)">IaC &amp; CI/CD</text>
+    <text x="82" y="76" text-anchor="middle" style="font-family: var(--display);" font-size="16" font-weight="400" fill="var(--ink)">OpenTofu · HCL</text>
+    <text x="82" y="102" text-anchor="middle" style="font-family: var(--mono);" font-size="11" fill="var(--ink-3)">oke-action</text>
+
+    <line x1="160" y1="74" x2="205" y2="74" stroke="var(--accent)" stroke-width="1.5" />
+    <polyline points="199,68 206,74 199,80" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <rect x="208" y="10" width="548" height="128" rx="10" fill="var(--paper-2)" stroke="var(--accent)" stroke-width="1.25" stroke-dasharray="5 4" />
+    <text x="228" y="29" style="font-family: var(--mono);" font-size="10" letter-spacing="1.1" fill="var(--accent)">OCI ALWAYS FREE · VCN · SUBNETS · ROUTE TABLES</text>
+
+    <rect x="228" y="42" width="216" height="76" rx="7" fill="var(--card)" stroke="var(--rule-strong)" stroke-width="1.25" />
+    <text x="336" y="65" text-anchor="middle" style="font-family: var(--mono);" font-size="9.5" letter-spacing="1" fill="var(--ink-3)">CONTROL PLANE</text>
+    <text x="336" y="87" text-anchor="middle" style="font-family: var(--display);" font-size="16" font-weight="400" fill="var(--ink)">Managed OKE</text>
+    <text x="336" y="106" text-anchor="middle" style="font-family: var(--mono);" font-size="10.5" fill="var(--ink-3)">Kubernetes API</text>
+
+    <line x1="444" y1="80" x2="483" y2="80" stroke="var(--rule-strong)" stroke-width="1.5" />
+    <polyline points="477,74 484,80 477,86" fill="none" stroke="var(--rule-strong)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <rect x="486" y="42" width="248" height="76" rx="7" fill="var(--card)" stroke="var(--rule-strong)" stroke-width="1.25" />
+    <text x="610" y="65" text-anchor="middle" style="font-family: var(--mono);" font-size="9.5" letter-spacing="1" fill="var(--ink-3)">WORKER POOL · FREE TIER</text>
+    <text x="610" y="87" text-anchor="middle" style="font-family: var(--display);" font-size="16" font-weight="400" fill="var(--ink)">ARM64 Nodes (Ampere A1)</text>
+    <text x="610" y="106" text-anchor="middle" style="font-family: var(--mono);" font-size="10.5" fill="var(--ink-3)">+ container-oke-free</text>
+  </svg>
+  <figcaption class="mono text-xs muted mt-2">{caption}</figcaption>
+</figure>
