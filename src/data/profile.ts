@@ -539,9 +539,9 @@ export const JOBS: Record<Locale, JobItem[]> = {
 export const EDUCATION: Record<Locale, [string, string, string][]> = {
   en: [
     [
-      "05/2026",
+      "11/2024 — 05/2026",
       "Postgraduate Specialization in DevOps & Continuous Software Engineering",
-      "Pontifical Catholic University of Minas Gerais (PUC Minas) · 384 hours · completed May 4, 2026",
+      "Pontifical Catholic University of Minas Gerais (PUC Minas)",
     ],
     [
       "05/2022 — 09/2024",
@@ -551,9 +551,9 @@ export const EDUCATION: Record<Locale, [string, string, string][]> = {
   ],
   "pt-BR": [
     [
-      "05/2026",
+      "11/2024 — 05/2026",
       "Pós-graduação em DevOps & Continuous Software Engineering",
-      "Pontifícia Universidade Católica de Minas Gerais (PUC Minas) · 384h · concluído em 04/05/2026",
+      "Pontifícia Universidade Católica de Minas Gerais (PUC Minas)",
     ],
     [
       "05/2022 — 09/2024",
