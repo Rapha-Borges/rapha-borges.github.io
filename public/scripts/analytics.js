@@ -5,7 +5,7 @@
   var token = current && current.getAttribute("data-cf-token");
   if (!token) return;
   var s = document.createElement("script");
-  s.defer = true;
+  s.type = "module";
   s.src = "https://static.cloudflareinsights.com/beacon.min.js";
   s.referrerPolicy = "strict-origin-when-cross-origin";
   s.setAttribute("data-cf-beacon", JSON.stringify({ token: token }));

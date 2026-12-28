@@ -733,13 +733,13 @@ export const COMMUNITY: Record<Locale, [string, string, string, string][]> = {
       "2023",
       "Article · DEV",
       "Do you already know Digestabot?",
-      "https://r11s.com.br/publications/2023-12-article-digestabot/",
+      "https://dev.to/raphaborges/do-you-already-know-digestabot-3n16",
     ],
     [
       "2023",
       "Article · DEV",
       "A custom action to deploy mdBook (#githubhack2023)",
-      "https://r11s.com.br/publications/2023-05-article-action-mdbook/",
+      "https://dev.to/raphaborges/a-custom-action-to-deploy-mdbook-n41",
     ],
     [
       "2023",
@@ -788,14 +788,14 @@ export const COMMUNITY: Record<Locale, [string, string, string, string][]> = {
     [
       "2023",
       "Artigo · DEV",
-      "Do you already know Digestabot?",
-      "https://r11s.com.br/publications/2023-12-article-digestabot/",
+      "Você já conhece o Digestabot?",
+      "https://dev.to/raphaborges/voce-ja-conhece-o-digestabot-787",
     ],
     [
       "2023",
       "Artigo · DEV",
       "A custom action to deploy mdBook (#githubhack2023)",
-      "https://r11s.com.br/publications/2023-05-article-action-mdbook/",
+      "https://dev.to/raphaborges/a-custom-action-to-deploy-mdbook-n41",
     ],
     [
       "2023",
