@@ -6,6 +6,11 @@ const target = "https://r11s.com.br/pt-br/";
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="refresh" content="0;url=/pt-br/" />
     <link rel="canonical" href={target} />
     <title>Redirecionando para Português — r11s.com.br</title>

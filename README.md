@@ -43,8 +43,8 @@ flowchart LR
 | **Styling** | Tailwind CSS v4 (`@tailwindcss/vite`) + CSS custom properties | Compiles utility classes at build time alongside semantic design tokens for instant Light/Dark theming. |
 | **Type Safety** | TypeScript (`astro/tsconfigs/strict`) | Typed bilingual data model (`Locale`, `Copy`, `ProjectItem`, `JobItem`, `CertItem`, `ProgramItem`) verified by `astro check`. |
 | **Typography** | `@fontsource/inter`, `@fontsource/jetbrains-mono`, `@fontsource/newsreader` | Self-hosted fonts bundled into the build: zero external CDN requests and consistent rendering across macOS, Linux, and Windows. |
-| **Interactivity** | Minimal inline vanilla JS (~100 LOC) | Handles only FOUC-free theme init (`r11s_theme` in `localStorage`), theme toggle, clipboard copy toast, language-switch hash preservation, and `IntersectionObserver` scroll-spy. |
-| **Privacy** | No analytics, no trackers, no third-party scripts | Fast loads, clean headers, and no unnecessary external dependencies. |
+| **Interactivity** | External vanilla JS (`public/scripts/`) | Zero executable inline JS; handles FOUC-free theme init (`r11s_theme` in `localStorage`), theme toggle, clipboard copy toast, language-switch hash preservation, and `IntersectionObserver` scroll-spy. |
+| **Security & Privacy** | Strict `<meta>` CSP + `Referrer-Policy` + optional Cloudflare Web Analytics | No `'unsafe-inline'` in `script-src`, `strict-origin-when-cross-origin` referrer policy, zero cookies, zero ad-tech; optional cookieless analytics via `vars.PUBLIC_CF_BEACON_TOKEN` restricted to `r11s.com.br` and respecting GPC/DNT. |
 
 ## Project Structure
 
@@ -58,7 +58,11 @@ flowchart LR
 │   ├── .nojekyll                  # Prevents Jekyll processing on GitHub Pages
 │   ├── CNAME                      # Custom domain mapping (r11s.com.br)
 │   ├── favicon.svg                # Vector favicon
-│   └── robots.txt                 # Crawler policy & sitemap reference
+│   ├── robots.txt                 # Crawler policy & sitemap reference
+│   └── scripts/
+│       ├── analytics.js           # Optional cookieless Cloudflare Web Analytics loader (hostname + GPC/DNT guard)
+│       ├── site.js                # Theme toggle, clipboard toast, language hash & scroll-spy
+│       └── theme-init.js          # Synchronous FOUC-free theme initialization
 └── src/
     ├── components/
     │   ├── LandingPage.astro      # Main responsive editorial layout, controls & inline JS
@@ -104,6 +108,7 @@ Defined in [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) runn
 - **Pull requests to `main`:** Runs `npm ci`, `npm run check`, and `npm run build` as validation gates.
 - **Pushes to `main` / manual dispatch:** Runs the same build job, uploads `./dist` via `actions/upload-pages-artifact@v5`, and deploys via `actions/deploy-pages@v5` to the `github-pages` environment (`https://r11s.com.br/`).
 - **Concurrency:** Uses the `pages` concurrency group with `cancel-in-progress: false` so active deployments complete cleanly.
+- **Analytics token (optional):** Set the repository variable `PUBLIC_CF_BEACON_TOKEN` under **Settings → Secrets and variables → Actions → Variables** to enable cookieless Cloudflare Web Analytics in production builds. When unset, builds omit `analytics.js` and keep `script-src`/`connect-src` restricted strictly to `'self'`.
 
 ## Local Development
 
