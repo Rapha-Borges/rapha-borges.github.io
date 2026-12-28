@@ -14,7 +14,10 @@ export default defineConfig({
           "pt-BR": "pt-BR",
         },
       },
-      filter: (page) => !page.endsWith("/pt/"),
+      filter: (page) =>
+        !page.endsWith("/pt/") &&
+        !page.endsWith("/404/") &&
+        !page.endsWith("/404.html"),
     }),
   ],
   i18n: {

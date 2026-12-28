@@ -72,6 +72,7 @@ flowchart LR
     ├── layouts/
     │   └── BaseLayout.astro       # Fonts, tokens, SEO tags, hreflang, JSON-LD & pre-paint theme script
     ├── pages/
+    │   ├── 404.astro              # Branded bilingual 404 page (noindex, excluded from sitemap)
     │   ├── index.astro            # / (English, default)
     │   ├── pt-br/index.astro      # /pt-br/ (Português - Brasil)
     │   └── pt/index.astro         # /pt/ (canonical redirect to /pt-br/)

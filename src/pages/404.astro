@@ -1,0 +1,43 @@
+---
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/newsreader/400.css";
+import "../styles/tokens.css";
+import { SITE } from "../data/profile";
+
+const csp =
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';";
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>404 — {SITE.name}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline src="/scripts/theme-init.js"></script>
+  </head>
+  <body>
+    <main class="min-h-screen flex items-center justify-center px-5 py-16">
+      <div class="max-w-xl w-full rule pt-10">
+        <p class="eyebrow accent">404 · {SITE.domain}</p>
+        <h1 class="h-display mt-4">Page not found.</h1>
+        <p class="soft text-base sm:text-lg leading-relaxed mt-5">
+          This URL doesn’t exist on the current site. Older links from the previous version may have moved to the main landing page.
+        </p>
+        <p class="muted text-sm sm:text-base leading-relaxed mt-3" lang="pt-BR">
+          Esta página não existe no site atual. Links antigos da versão anterior podem ter sido movidos para a página inicial.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-8">
+          <a href="/" class="btn btn-ink focus">Home (EN) <span aria-hidden="true">→</span></a>
+          <a href="/pt-br/" lang="pt-BR" class="btn btn-line focus">Início (PT-BR) <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
