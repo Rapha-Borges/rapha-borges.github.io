@@ -18,6 +18,24 @@ const canonicalPath = locale === "en" ? "/" : "/pt-br/";
 const canonicalUrl = `${SITE.url}${canonicalPath}`;
 const enUrl = `${SITE.url}/`;
 const ptUrl = `${SITE.url}/pt-br/`;
+const cfToken = (import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "").trim();
+const scriptSrc = cfToken
+  ? "script-src 'self' https://static.cloudflareinsights.com"
+  : "script-src 'self'";
+const connectSrc = cfToken
+  ? "connect-src 'self' https://cloudflareinsights.com"
+  : "connect-src 'self'";
+const csp = [
+  "default-src 'self'",
+  scriptSrc,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self'",
+  "font-src 'self' data:",
+  connectSrc,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+].join("; ") + ";";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -69,6 +87,8 @@ const jsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -87,16 +107,10 @@ const jsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <script is:inline>
-      (function () {
-        try {
-          var t = localStorage.getItem("r11s_theme");
-          if (t === "dark" || t === "light") {
-            document.documentElement.setAttribute("data-theme", t);
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <script is:inline src="/scripts/theme-init.js"></script>
+    {cfToken && (
+      <script is:inline src="/scripts/analytics.js" data-cf-token={cfToken} defer></script>
+    )}
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>

@@ -36,6 +36,8 @@ jobs:
         run: npm run check
 
       - name: Build static site
+        env:
+          PUBLIC_CF_BEACON_TOKEN: ${{ vars.PUBLIC_CF_BEACON_TOKEN }}
         run: npm run build
 
       - name: Upload Pages artifact
